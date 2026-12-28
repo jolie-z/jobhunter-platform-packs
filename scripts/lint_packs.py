@@ -5,7 +5,8 @@
 1. pack.json 清单字段 / 类型 / 格式 / 与目录名一致；
 2. 入口文件存在、非符号链接、大小与文件数上限、文件类型白名单；
 3. SKILL.md frontmatter（name 必须等于 slug）与安全 lint（凭据、PII、危险命令、绝对用户路径、打码平台）；
-4. scraper.py 的 AST 白名单扫描（与 JobHunter 客户端 adapter_ast_guard.py 同规则）+ CLI 契约静态检查。
+4. scraper.py 的 AST 白名单扫描（与 JobHunter 客户端 adapter_ast_guard.py 同规则）+ CLI 契约静态检查；
+5. skill+helper 的 Agent 侧 helper 脚本：放宽允许 playwright/asyncio，仍检查危险调用、--output 契约与域名白名单。
 """
 from __future__ import annotations
 
@@ -20,7 +21,7 @@ SLUG_RE = re.compile(r"^[a-z][a-z0-9_-]{1,63}$")
 SEMVER_RE = re.compile(r"^[0-9]+\.[0-9]+\.[0-9]+$")
 DATE_RE = re.compile(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
 DOMAIN_RE = re.compile(r"^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$")
-PACK_TYPES = ("skill", "skill+script", "script")
+PACK_TYPES = ("skill", "skill+helper", "script")
 TECH_STACKS = ("http_api", "drissionpage", "playwright", "browser_use", "cdp", "computer_use")
 REQUIRED_KEYS = (
     "schema_version", "slug", "name", "type", "platform_name", "target_domains",
@@ -28,7 +29,7 @@ REQUIRED_KEYS = (
     "requires_login", "requires_client_tools", "author", "last_verified_at",
     "description", "entry",
 )
-ALLOWED_KEYS = frozenset(REQUIRED_KEYS)
+ALLOWED_KEYS = frozenset(REQUIRED_KEYS) | {"helper_runtime"}
 MAX_FILE_BYTES = 256 * 1024
 MAX_TOTAL_BYTES = 1024 * 1024
 MAX_FILES = 50
@@ -39,6 +40,8 @@ ALLOWED_IMPORT_ROOTS = frozenset({
     "datetime", "decimal", "functools", "hashlib", "html", "httpx", "itertools", "json",
     "math", "pathlib", "random", "re", "requests", "string", "time", "typing", "urllib",
 })
+# Agent 侧 helper 脚本由外 Agent 用 Bash 调起（不是后端沙箱），允许连已登录浏览器/CDP。
+HELPER_ALLOWED_IMPORT_ROOTS = ALLOWED_IMPORT_ROOTS | frozenset({"playwright", "asyncio"})
 _FORBIDDEN_CALL_NAMES = frozenset({
     "eval", "exec", "compile", "__import__", "breakpoint",
     "globals", "locals", "vars", "getattr", "setattr", "delattr",
@@ -80,7 +83,7 @@ _BYPASS_RE = re.compile(
 _ALLOWED_REF_SUFFIXES = (".md", ".json", ".txt")
 
 
-def scan_adapter_ast(source: str) -> list[dict[str, object]]:
+def scan_adapter_ast(source: str, *, allowed_roots: frozenset[str] = ALLOWED_IMPORT_ROOTS) -> list[dict[str, object]]:
     issues: list[dict[str, object]] = []
     try:
         tree = ast.parse(source)
@@ -91,14 +94,14 @@ def scan_adapter_ast(source: str) -> list[dict[str, object]]:
         if isinstance(node, ast.Import):
             for alias in node.names:
                 name = str(alias.name or "")
-                if name.split(".")[0] not in ALLOWED_IMPORT_ROOTS:
+                if name.split(".")[0] not in allowed_roots:
                     issues.append({"line": lineno, "rule": "disallowed_import", "detail": f"模块不在采集白名单中: {name}"})
         elif isinstance(node, ast.ImportFrom):
             if node.level and node.level > 0:
                 issues.append({"line": lineno, "rule": "relative_import", "detail": "禁止使用相对导入"})
                 continue
             mod = str(node.module or "")
-            if mod.split(".")[0] not in ALLOWED_IMPORT_ROOTS:
+            if mod.split(".")[0] not in allowed_roots:
                 issues.append({"line": lineno, "rule": "disallowed_import", "detail": f"模块不在采集白名单中: {mod}"})
             else:
                 for alias in node.names:
@@ -187,6 +190,36 @@ def _lint_script(source: str, rel: str) -> list[str]:
     return issues
 
 
+def _lint_helper(source: str, rel: str, target_domains: list[str]) -> list[str]:
+    """Agent 侧 helper 脚本：允许 playwright/asyncio（可连已登录 CDP/浏览器），
+    但仍保留危险调用拦截、CLI 约定与 target_domains 域名白名单。"""
+    issues: list[str] = []
+    for item in scan_adapter_ast(source, allowed_roots=HELPER_ALLOWED_IMPORT_ROOTS):
+        issues.append(f"{rel}:{item['line']}: [{item['rule']}] {item['detail']}")
+    if "argparse" not in source:
+        issues.append(f"{rel}: 缺少 argparse（--help 契约）")
+    if "--output" not in source:
+        issues.append(f"{rel}: 缺少 --output 参数（抽取结果写回约定）")
+    allowed = [d.lower() for d in target_domains if isinstance(d, str)]
+    strings: list[str] = []
+    try:
+        tree = ast.parse(source)
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Constant) and isinstance(node.value, str):
+                strings.append(node.value)
+    except SyntaxError:
+        strings = []
+    for text in strings:
+        for match in re.finditer(r"https?://([^/'\s\"`]+)", text):
+            host = match.group(1).split("@")[-1].split(":")[0].lower()
+            if not host or host in ("localhost", "127.0.0.1", "0.0.0.0"):
+                continue
+            if any(host == d or host.endswith("." + d) for d in allowed):
+                continue
+            issues.append(f"{rel}: 访问了未在 target_domains 声明的域名: {host}")
+    return issues
+
+
 def validate_pack(pack_dir: Path) -> list[str]:
     issues: list[str] = []
     slug = pack_dir.name
@@ -243,15 +276,26 @@ def validate_pack(pack_dir: Path) -> list[str]:
         issues.append(f"{slug}: entry 必须为对象")
         entry = {}
     for key in entry:
-        if key not in ("skill", "script"):
+        if key not in ("skill", "helper", "script"):
             issues.append(f"{slug}: entry 含未知字段 {key}")
     ptype = manifest.get("type")
-    needs_skill = ptype in ("skill", "skill+script")
-    needs_script = ptype in ("script", "skill+script")
+    needs_skill = ptype in ("skill", "skill+helper")
+    needs_script = ptype == "script"
+    needs_helper = ptype == "skill+helper"
     if needs_skill and not entry.get("skill"):
         issues.append(f"{slug}: type={ptype} 必须在 entry.skill 声明 SKILL.md")
     if needs_script and not entry.get("script"):
         issues.append(f"{slug}: type={ptype} 必须在 entry.script 声明 scraper.py")
+    if needs_helper and not entry.get("helper"):
+        issues.append(f"{slug}: type={ptype} 必须在 entry.helper 声明 helper 脚本")
+    if needs_helper and manifest.get("helper_runtime") != "agent":
+        issues.append(f"{slug}: type=skill+helper 必须声明 helper_runtime=\"agent\"")
+    if not needs_helper and manifest.get("helper_runtime") is not None:
+        issues.append(f"{slug}: 仅 type=skill+helper 可声明 helper_runtime")
+    if entry.get("script") and ptype != "script":
+        issues.append(f"{slug}: 仅 type=script 可使用 entry.script（helper 请用 entry.helper）")
+    if entry.get("helper") and ptype != "skill+helper":
+        issues.append(f"{slug}: 仅 type=skill+helper 可使用 entry.helper")
 
     # 文件清单 / 白名单 / 大小 / 符号链接
     total_bytes = 0
@@ -274,7 +318,9 @@ def validate_pack(pack_dir: Path) -> list[str]:
             continue
         if rel.startswith("references/") and rel.lower().endswith(_ALLOWED_REF_SUFFIXES):
             continue
-        issues.append(f"{slug}: 不允许的文件: {rel}（仅允许 pack.json / SKILL.md / scraper.py / references/*.md|json|txt）")
+        if rel.startswith("scripts/") and rel.lower().endswith((".py", ".js", ".mjs", ".json")):
+            continue
+        issues.append(f"{slug}: 不允许的文件: {rel}（仅允许 pack.json / SKILL.md / scraper.py / references/*.md|json|txt / scripts/*.py|js|mjs|json）")
     if file_count > MAX_FILES:
         issues.append(f"{slug}: 文件数 {file_count} 超过上限 {MAX_FILES}")
     if total_bytes > MAX_TOTAL_BYTES:
@@ -305,7 +351,7 @@ def validate_pack(pack_dir: Path) -> list[str]:
             rel = ref.relative_to(pack_dir).as_posix()
             issues.extend(_lint_skill_text(rel, ref.read_text(encoding="utf-8", errors="replace")))
 
-    # Script 校验
+    # Script 校验（模式 B：JobHunter 后端沙箱，纯 HTTP）
     if entry.get("script"):
         rel = str(entry["script"])
         if not _is_safe_relpath(rel):
@@ -317,6 +363,21 @@ def validate_pack(pack_dir: Path) -> list[str]:
             else:
                 source = script_path.read_text(encoding="utf-8", errors="replace")
                 issues.extend(_lint_script(source, rel))
+
+    # Helper 校验（Agent 侧：外 Agent 用 Bash 调起，可连已登录浏览器/CDP）
+    if entry.get("helper"):
+        rel = str(entry["helper"])
+        if not _is_safe_relpath(rel):
+            issues.append(f"{slug}: entry.helper 路径越界: {rel}")
+        elif not rel.startswith("scripts/"):
+            issues.append(f"{slug}: entry.helper 必须位于 scripts/ 目录下")
+        else:
+            helper_path = pack_dir / rel
+            if helper_path.is_symlink() or not helper_path.is_file():
+                issues.append(f"{slug}: entry.helper 文件不存在: {rel}")
+            else:
+                source = helper_path.read_text(encoding="utf-8", errors="replace")
+                issues.extend(_lint_helper(source, rel, domains if isinstance(domains, list) else []))
 
     return issues
 

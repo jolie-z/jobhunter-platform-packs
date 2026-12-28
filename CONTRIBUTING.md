@@ -4,13 +4,15 @@
 
 1. 确认平台尚未被收录（查看 `packs/`）。
 2. 选择形态：
-   - 需要登录态 / 浏览器 / JS 渲染 → `skill` 或 `skill+script`；
+   - 需要登录态 / 浏览器 / JS 渲染、全靠 Agent 操作 → `skill`；
+   - 同上，但想把固定抽取逻辑固化成确定性脚本（Agent 登录后调脚本） → `skill+helper`；
    - 纯 HTTP 可直抓（匿名公开接口/SSR） → 可做 `script`（模式 B）。
 3. 新建 `packs/<slug>/`，放入：
    - `pack.json`（照抄 `schema/pack.schema.json` 与现有包）；
-   - `SKILL.md`（`type=skill|skill+script`）：frontmatter 的 `name` 必须等于 `slug`，`description` 写清触发词；
+   - `SKILL.md`（`type=skill|skill+helper`）：frontmatter 的 `name` 必须等于 `slug`，`description` 写清触发词；`skill+helper` 要写清 helper 的 CLI 契约与调用时机（如第 3 步调用）及失败兜底；
    - `references/*.md`（可选）：URL 规则、字段映射、代码片段、踩坑；
-   - `scraper.py`（`type=script|skill+script`）：满足 README 的 CLI 契约与纯 HTTP 白名单。
+   - `scripts/*.py`（`type=skill+helper`）：`entry.helper` 指向它，必须声明 `helper_runtime: "agent"`；
+   - `scraper.py`（`type=script`）：满足 README 的 CLI 契约与纯 HTTP 白名单。
 4. 运行：
 
    ```bash
