@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jolie-z/jobhunter-platform-packs/schema/pack.schema.json",
+  "title": "JobHunter Platform Pack Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "slug",
+    "name",
+    "type",
+    "platform_name",
+    "target_domains",
+    "version",
+    "min_client_version",
+    "contract_version",
+    "tech_stack",
+    "requires_login",
+    "requires_client_tools",
+    "author",
+    "last_verified_at",
+    "description",
+    "entry"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "slug": { "type": "string", "pattern": "^[a-z][a-z0-9_-]{1,63}$" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "type": { "enum": ["skill", "skill+script", "script"] },
+    "platform_name": { "type": "string", "minLength": 1, "maxLength": 60 },
+    "target_domains": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$"
+      }
+    },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "min_client_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "contract_version": { "type": "integer", "minimum": 1 },
+    "tech_stack": {
+      "enum": ["http_api", "drissionpage", "playwright", "browser_use", "cdp", "computer_use"]
+    },
+    "requires_login": { "type": "boolean" },
+    "requires_client_tools": { "type": "boolean" },
+    "author": { "type": "string", "minLength": 1, "maxLength": 60 },
+    "last_verified_at": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "description": { "type": "string", "minLength": 1, "maxLength": 600 },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "skill": { "type": "string" },
+        "script": { "type": "string" }
+      }
+    }
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "contract_version": 1,
+  "packs": [
+    {
+      "schema_version": 1,
+      "slug": "maimai-job-search-scrape",
+      "name": "脉脉岗位采集",
+      "type": "skill",
+      "platform_name": "脉脉",
+      "target_domains": [
+        "maimai.cn"
+      ],
+      "version": "0.1.0",
+      "min_client_version": "0.4.0",
+      "contract_version": 1,
+      "tech_stack": "cdp",
+      "requires_login": true,
+      "requires_client_tools": true,
+      "author": "jolie-z",
+      "last_verified_at": "2026-12-28",
+      "description": "用登录态 Chrome（CDP/Playwright）采集脉脉（maimai.cn）岗位并回流 JobHunter：人工登录与登录态检查、/jobs/search_job 全站搜索 JSON 接口、字段映射与节律熔断。",
+      "entry": {
+        "skill": "SKILL.md"
+      },
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "3a36267621968938f76ffaea3bfb3b3627cf9edae5bf7ba968866a3f37cdc6e9",
+          "bytes": 13944
+        },
+        {
+          "path": "pack.json",
+          "sha256": "2f01aa77dc1ac4cfe08c5bf435fe24d3ad8e3f8a6b2009d16164f0069e95a4c2",
+          "bytes": 658
+        },
+        {
+          "path": "references/api-and-fields.md",
+          "sha256": "e98108632ccf105659dfc2ad0c98f94817057959e9cf614a7ef7a83ad0bfeb89",
+          "bytes": 11183
+        },
+        {
+          "path": "references/extraction-snippets.md",
+          "sha256": "210caf28c0a92d950fac831960cce558e5da3bdb22a0c4266bd00c8f93f3f829",
+          "bytes": 11718
+        }
+      ],
+      "pack_sha256": "9ffbecb0fa77c1817c4b02c4134a44af4e137c40d95f7491e2852d17e955d7d3"
+    },
+    {
+      "schema_version": 1,
+      "slug": "shixiseng-http-api-scrape",
+      "name": "实习僧采集",
+      "type": "skill",
+      "platform_name": "实习僧",
+      "target_domains": [
+        "shixiseng.com"
+      ],
+      "version": "0.1.0",
+      "min_client_version": "0.4.0",
+      "contract_version": 1,
+      "tech_stack": "http_api",
+      "requires_login": false,
+      "requires_client_tools": false,
+      "author": "jolie-z",
+      "last_verified_at": "2026-12-28",
+      "description": "纯 HTTP 直抓实习僧（shixiseng.com）SSR 页面内嵌 __NUXT__ JSON：URL 规则、城市/关键词过滤、字段映射与回流，零浏览器零字体解密。",
+      "entry": {
+        "skill": "SKILL.md"
+      },
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "0460e4ceaa44dc63fb19df32213b7f3a01a96c73da322e7e79752d729f9229ff",
+          "bytes": 6242
+        },
+        {
+          "path": "pack.json",
+          "sha256": "ab26dfc74401a203f4e2cdab769bddff55bbda0b87894bff31d43fdf11a74c05",
+          "bytes": 637
+        }
+      ],
+      "pack_sha256": "d21b3b2c80cc3209cfc4424cc03771bd9b007b0f7fa5c7ab0655c9091943ec23"
+    },
+    {
+      "schema_version": 1,
+      "slug": "yupao-playwright-scrape",
+      "name": "鱼泡直聘采集",
+      "type": "skill",
+      "platform_name": "鱼泡直聘",
+      "target_domains": [
+        "yupao.com"
+      ],
+      "version": "0.1.0",
+      "min_client_version": "0.4.0",
+      "contract_version": 1,
+      "tech_stack": "playwright",
+      "requires_login": true,
+      "requires_client_tools": true,
+      "author": "jolie-z",
+      "last_verified_at": "2026-12-28",
+      "description": "用应用内浏览器（IAB/Playwright）采集鱼泡直聘（yupao.com）岗位并回流 JobHunter：搜索页 URL 规则、登录态检查、__NEXT_DATA__ 抽取、3~8s/10~30s 节律与 WAF 应对。",
+      "entry": {
+        "skill": "SKILL.md"
+      },
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "d717c9de4529cf4d8ebcda94ba7e90f50d844e1322bb3f420d416dec0f884ced",
+          "bytes": 14959
+        },
+        {
+          "path": "pack.json",
+          "sha256": "f9018ca9a941eceb1ab387f5be0bdd667efd87649bc0a755fbaec8b7d482365e",
+          "bytes": 670
+        },
+        {
+          "path": "references/extraction-snippets.md",
+          "sha256": "9865d6b644dfed9c0e33353afbef723db489f5dceb092740029c562bda4e5165",
+          "bytes": 9612
+        },
+        {
+          "path": "references/troubleshooting.md",
+          "sha256": "696c9896a489af8f346627b4bc89ea74dcd4c92f9e87d1463706c0f9f6f39fc4",
+          "bytes": 5702
+        }
+      ],
+      "pack_sha256": "eebbe5b3b128b880c6a9f27a67df00c615199b8231647ab3a8204e3679dc8650"
+    }
+  ]
+}
