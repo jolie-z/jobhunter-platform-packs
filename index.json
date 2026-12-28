@@ -49,6 +49,41 @@
     },
     {
       "schema_version": 1,
+      "slug": "shixiseng-http-api-scrape",
+      "name": "实习僧采集",
+      "type": "skill",
+      "platform_name": "实习僧",
+      "target_domains": [
+        "shixiseng.com"
+      ],
+      "version": "0.1.0",
+      "min_client_version": "0.4.0",
+      "contract_version": 1,
+      "tech_stack": "http_api",
+      "requires_login": false,
+      "requires_client_tools": false,
+      "author": "jolie-z",
+      "last_verified_at": "2026-12-28",
+      "description": "外部 Agent 直抓实习僧 SSR 岗位（零浏览器）",
+      "entry": {
+        "skill": "SKILL.md"
+      },
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "69915b37abb627562440ac5dc84c173f1087c0a4c17a081b9c712758321fee10",
+          "bytes": 6406
+        },
+        {
+          "path": "pack.json",
+          "sha256": "0840bb50a8d4d6eed08020d19ae3e8152c1801e0719c4c85251e067a65aed27d",
+          "bytes": 526
+        }
+      ],
+      "pack_sha256": "6de5ab5894d97edcc3e87b0ca8a549e69a93854529c16c2d9f19a36cece5a604"
+    },
+    {
+      "schema_version": 1,
       "slug": "shixiseng_http_api_scrape",
       "name": "实习僧采集脚本",
       "type": "script",
