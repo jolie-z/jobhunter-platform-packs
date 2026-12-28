@@ -11,7 +11,7 @@
       "target_domains": [
         "maimai.cn"
       ],
-      "version": "0.1.0",
+      "version": "0.1.1",
       "min_client_version": "0.4.0",
       "contract_version": 1,
       "tech_stack": "cdp",
@@ -19,7 +19,7 @@
       "requires_client_tools": true,
       "author": "jolie-z",
       "last_verified_at": "2026-12-28",
-      "description": "用登录态 Chrome（CDP/Playwright）采集脉脉（maimai.cn）岗位并回流 JobHunter：人工登录与登录态检查、/jobs/search_job 全站搜索 JSON 接口、字段映射与节律熔断。",
+      "description": "登录态 Chrome 全站搜索脉脉岗位",
       "entry": {
         "skill": "SKILL.md"
       },
@@ -31,8 +31,8 @@
         },
         {
           "path": "pack.json",
-          "sha256": "2f01aa77dc1ac4cfe08c5bf435fe24d3ad8e3f8a6b2009d16164f0069e95a4c2",
-          "bytes": 658
+          "sha256": "604e69d816bfc8df0c2bbd059ba4dd22ea2098174c85a984ee66e939737230bc",
+          "bytes": 512
         },
         {
           "path": "references/api-and-fields.md",
@@ -45,7 +45,7 @@
           "bytes": 11718
         }
       ],
-      "pack_sha256": "9ffbecb0fa77c1817c4b02c4134a44af4e137c40d95f7491e2852d17e955d7d3"
+      "pack_sha256": "407d11d4e47496fc3dff6e97c9213d60dc3293412f9ec99db56d8ffe3cb86dcf"
     },
     {
       "schema_version": 1,
@@ -56,7 +56,7 @@
       "target_domains": [
         "shixiseng.com"
       ],
-      "version": "0.1.0",
+      "version": "0.1.1",
       "min_client_version": "0.4.0",
       "contract_version": 1,
       "tech_stack": "http_api",
@@ -64,15 +64,15 @@
       "requires_client_tools": false,
       "author": "jolie-z",
       "last_verified_at": "2026-12-28",
-      "description": "纯 HTTP 直抓实习僧（shixiseng.com）SSR 页面内嵌 __NUXT__（纯 Python 解析，零 Node/浏览器/字体解密）：搜索页分页 + 详情抽取 + 城市/过期过滤，输出 JobHunter 标准 jobs.json。",
+      "description": "纯 HTTP 直抓实习僧岗位（零浏览器）",
       "entry": {
         "script": "scraper.py"
       },
       "files": [
         {
           "path": "pack.json",
-          "sha256": "2aad64f3e095195313215e5e87f8f20baa10761858783f0375eee2a80c6730bc",
-          "bytes": 698
+          "sha256": "4ef33df158966f1e561868429c185cc5e4cf0d6c2ce6f24fe0878953ad1a7d52",
+          "bytes": 541
         },
         {
           "path": "scraper.py",
@@ -80,7 +80,7 @@
           "bytes": 15504
         }
       ],
-      "pack_sha256": "e7e71173de67b309989754951bc4e2ff05309e3cb7a9e4288578e536070866aa"
+      "pack_sha256": "1e243ec0dd7ad2995c9dc5b5af0fb069fa8753679e250cca7c24852473656853"
     },
     {
       "schema_version": 1,
@@ -91,7 +91,7 @@
       "target_domains": [
         "yupao.com"
       ],
-      "version": "0.2.1",
+      "version": "0.2.2",
       "min_client_version": "0.4.0",
       "contract_version": 1,
       "tech_stack": "playwright",
@@ -99,7 +99,7 @@
       "requires_client_tools": true,
       "author": "jolie-z",
       "last_verified_at": "2026-12-28",
-      "description": "用应用内浏览器（IAB/Playwright）采集鱼泡直聘（yupao.com）岗位并回流 JobHunter：搜索页 URL 规则、登录态检查、__NEXT_DATA__ 抽取、3~8s/10~30s 节律与 WAF 应对；附 scripts/extract.py 确定性抽取 helper（raw JSON → jobs.json）。",
+      "description": "登录态浏览器采集 + 确定性抽取脚本",
       "entry": {
         "skill": "SKILL.md",
         "helper": "scripts/extract.py"
@@ -112,8 +112,8 @@
         },
         {
           "path": "pack.json",
-          "sha256": "e61dfed23b9342361413b76a1538976fdda0a9df844389dbe4939635bdf4e79b",
-          "bytes": 814
+          "sha256": "82922bdfda9d83f4c5ea38927fd273a3665cefd165dc59688244c18a85624801",
+          "bytes": 603
         },
         {
           "path": "references/extraction-snippets.md",
@@ -131,7 +131,7 @@
           "bytes": 12893
         }
       ],
-      "pack_sha256": "2deb5d3a9081b8a9e0bd4a9a44d80ebb62423e9e83ede9abd019ac070a1ba409"
+      "pack_sha256": "7c45fdf80371300a844a3cbc1e58605c96e5cfb6e3344ce2d9cad85b5e038038"
     }
   ]
 }

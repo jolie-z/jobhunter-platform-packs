@@ -4,8 +4,10 @@
   "name": "脉脉岗位采集",
   "type": "skill",
   "platform_name": "脉脉",
-  "target_domains": ["maimai.cn"],
-  "version": "0.1.0",
+  "target_domains": [
+    "maimai.cn"
+  ],
+  "version": "0.1.1",
   "min_client_version": "0.4.0",
   "contract_version": 1,
   "tech_stack": "cdp",
@@ -13,6 +15,8 @@
   "requires_client_tools": true,
   "author": "jolie-z",
   "last_verified_at": "2026-12-28",
-  "description": "用登录态 Chrome（CDP/Playwright）采集脉脉（maimai.cn）岗位并回流 JobHunter：人工登录与登录态检查、/jobs/search_job 全站搜索 JSON 接口、字段映射与节律熔断。",
-  "entry": { "skill": "SKILL.md" }
+  "description": "登录态 Chrome 全站搜索脉脉岗位",
+  "entry": {
+    "skill": "SKILL.md"
+  }
 }

@@ -4,8 +4,10 @@
   "name": "实习僧采集脚本",
   "type": "script",
   "platform_name": "实习僧",
-  "target_domains": ["shixiseng.com"],
-  "version": "0.1.0",
+  "target_domains": [
+    "shixiseng.com"
+  ],
+  "version": "0.1.1",
   "min_client_version": "0.4.0",
   "contract_version": 1,
   "tech_stack": "http_api",
@@ -13,6 +15,8 @@
   "requires_client_tools": false,
   "author": "jolie-z",
   "last_verified_at": "2026-12-28",
-  "description": "纯 HTTP 直抓实习僧（shixiseng.com）SSR 页面内嵌 __NUXT__（纯 Python 解析，零 Node/浏览器/字体解密）：搜索页分页 + 详情抽取 + 城市/过期过滤，输出 JobHunter 标准 jobs.json。",
-  "entry": { "script": "scraper.py" }
+  "description": "纯 HTTP 直抓实习僧岗位（零浏览器）",
+  "entry": {
+    "script": "scraper.py"
+  }
 }
