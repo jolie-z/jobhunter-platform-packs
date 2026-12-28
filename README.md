@@ -69,7 +69,7 @@ index.json               # 由 build_index.py 生成，客户端一键安装读�
 - `contract_version`：基础 SOP / 入库契约 / 脚本 CLI 契约的版本；不兼容变更时递增，客户端据此拒绝不匹配的包。
 - `min_client_version`：允许安装的最低 JobHunter 版本。
 - `tech_stack`：`http_api | drissionpage | playwright | browser_use | cdp | computer_use`。
-- `last_verified_at`：最后一次人工验证可跑通的日期（YYYY-MM-DD）。超过 60 天未验证的包在客户端标灰提醒。
+- `last_verified_at`：最后一次人工验证可跑通的日期（YYYY-MM-DD）。超过 60 天未验证的包在客户端标灰提醒；失效请提 `platform-broken` issue（模板已内置，客户端包卡片有「报告失效」链接）。
 - `entry.skill` / `entry.helper` / `entry.script`：相对包目录的入口文件路径。
   - `type=skill+helper` 时：`entry.skill` + `entry.helper`（必须位于 `scripts/` 下）+ `helper_runtime: "agent"`；
   - `type=script` 时：`entry.script`；

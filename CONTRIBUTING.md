@@ -25,7 +25,7 @@
 ## 更新 / 标记失效
 
 - 平台改版：更新 `SKILL.md`/`scraper.py`，递增 `version`，刷新 `last_verified_at`，重跑 `build_index.py`。
-- 暂时修不了：开 issue 标注 `platform-broken`，或把 `last_verified_at` 保持旧日期（客户端会标灰提醒）。
+- 暂时修不了：用 `platform-broken` issue 模板（客户端包卡片有「报告失效」入口）标注失效，或把 `last_verified_at` 保持旧日期（客户端会标灰提醒）。
 
 ## 审核红线
 

@@ -20,6 +20,7 @@
 | `waitForLoadState({state:"networkidle"})` 报错 | IAB 不支持 networkidle | 只用 `domcontentloaded` + `waitForTimeout(900~1500)` |
 | 工具调用超时（>120s） | 一次塞了 10+ 个详情/多次滚动 | 每次 JS 调用 4~6 个详情；列表每调用最多滚 2~3 屏；详情总耗时预留余量 |
 | 列表滚动后没有新卡片 | 没滚到底 / 等得不够 / 窗口不可见 | `window.scrollTo(0, document.documentElement.scrollHeight)` 后等 3.5~4.5s；单次滚动只加载 15 条 |
+| 滚动后列表一直显示「加载中」且卡片数不增（仍为 15 条，页面高度可能变化） | 分页 XHR 未返回 / 较慢，React 列表未追加 | 不要连续反复滚动（避免触发风控）；等 10~15s 仍未新增就用首屏 `listJob` 继续（6 条候选足够试采），或重新打开搜索页再试；在 `run_state.notes` 记录（2026-12-28 实测） |
 | 首屏列表 `listJob` 只有 15 条，滚动后 `__NEXT_DATA__` 不变 | 第 2+ 屏数据由 XHR 写入 React 状态，不回写 `__NEXT_DATA__` | 第 2+ 屏从 DOM 卡片抽取（见 extraction-snippets §2） |
 
 ## 3. 站点的签名 API（不要碰）

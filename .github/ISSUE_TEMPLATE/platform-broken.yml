@@ -1,0 +1,41 @@
+name: 平台包失效 / platform-broken
+description: 某个平台包抓取失效、页面改版、字段缺失或 helper 报错
+title: "[platform-broken] "
+labels: ["platform-broken"]
+body:
+  - type: input
+    id: slug
+    attributes:
+      label: 平台包 slug
+      placeholder: yupao-playwright-scrape
+    validations:
+      required: true
+  - type: input
+    id: client_version
+    attributes:
+      label: JobHunter 客户端版本
+      placeholder: 0.4.0
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 问题类型
+      options:
+        - 页面改版 / 字段缺失
+        - 反爬 / 登录墙
+        - helper 脚本报错
+        - 安装 / 校验失败
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: symptom
+    attributes:
+      label: 现象与复现
+      description: 尽量附上平台、关键词/城市、报错信息或 run_state.notes（不要粘贴 Cookie/Token/账号信息）
+    validations:
+      required: true
+  - type: input
+    id: last_verified_at
+    attributes:
+      label: 包内 last_verified_at（可选）
+      placeholder: 2026-12-28

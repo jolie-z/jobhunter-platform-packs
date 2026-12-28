@@ -91,7 +91,7 @@
       "target_domains": [
         "yupao.com"
       ],
-      "version": "0.2.0",
+      "version": "0.2.1",
       "min_client_version": "0.4.0",
       "contract_version": 1,
       "tech_stack": "playwright",
@@ -112,7 +112,7 @@
         },
         {
           "path": "pack.json",
-          "sha256": "6ce36fa26a045b7c0aa962feda72a6b78ff94b4f73966a3eb33d5f27c12a28da",
+          "sha256": "e61dfed23b9342361413b76a1538976fdda0a9df844389dbe4939635bdf4e79b",
           "bytes": 814
         },
         {
@@ -122,8 +122,8 @@
         },
         {
           "path": "references/troubleshooting.md",
-          "sha256": "696c9896a489af8f346627b4bc89ea74dcd4c92f9e87d1463706c0f9f6f39fc4",
-          "bytes": 5702
+          "sha256": "07f4c62cd7e8c2e6d6642944255a2002bed42cfcd980bb0476cddb5e99c55c05",
+          "bytes": 6091
         },
         {
           "path": "scripts/extract.py",
@@ -131,7 +131,7 @@
           "bytes": 12893
         }
       ],
-      "pack_sha256": "9c617f490c1f997efe9aec87697a4d38dbdcabf813edb41aeb943575b67cda4f"
+      "pack_sha256": "2deb5d3a9081b8a9e0bd4a9a44d80ebb62423e9e83ede9abd019ac070a1ba409"
     }
   ]
 }
