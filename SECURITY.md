@@ -8,7 +8,7 @@
   - manifest 字段与文件白名单（仅 `pack.json` / `SKILL.md` / `scraper.py` / `references/*.md|json|txt` / `scripts/*.py|js|mjs|json`）；
   - Skill 文本：绝对用户路径、邮箱、手机号、凭据/Token/Cookie 赋值、危险命令、打码平台/自动过验证；
   - `scraper.py`（模式 B）：与客户端 `adapter_ast_guard.py` 相同的 AST 白名单（导入白名单、禁止 `open/eval/exec/getattr`、dunder 逃逸、受限路径/密钥）+ CLI 契约 + `JH_SCRAPE_FAST` + 节律休眠；
-  - helper 脚本（`skill+helper`）：允许 `playwright`/`asyncio`（Agent 侧运行，可连已登录浏览器），但仍执行危险调用拦截、`--output`/`argparse` 契约与 URL 域名白名单（仅 `target_domains` + localhost）。
+  - helper 脚本（`skill+helper`）：允许 `playwright`/`asyncio`（Agent 侧运行，可连已登录浏览器）与显式输入/输出文件读写（`read_text`/`read_bytes`/`mkdir`），但仍执行危险调用拦截（禁 `open/eval/exec/getattr`、dunder 逃逸、`.env`/数据库路径）、`--output`/`argparse` 契约与 URL 域名白名单（仅 `target_domains` + localhost）。
 - 所有新增/修改包必须经人工审核，且至少一次真实跑通验证后才能合并。
 
 ## 客户端侧（JobHunter）

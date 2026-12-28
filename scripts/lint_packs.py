@@ -42,8 +42,10 @@ ALLOWED_IMPORT_ROOTS = frozenset({
     "datetime", "decimal", "functools", "hashlib", "html", "httpx", "itertools", "json",
     "math", "pathlib", "random", "re", "requests", "string", "time", "typing", "urllib",
 })
-# Agent 侧 helper 脚本由外 Agent 用 Bash 调起（不是后端沙箱），允许连已登录浏览器/CDP。
+# Agent 侧 helper 脚本由外 Agent 用 Bash 调起（不是后端沙箱），允许连已登录浏览器/CDP，
+# 并允许读写显式传入的 --input/--output 文件（read_text/read_bytes/mkdir）。
 HELPER_ALLOWED_IMPORT_ROOTS = ALLOWED_IMPORT_ROOTS | frozenset({"playwright", "asyncio"})
+HELPER_ALLOWED_ATTRS = frozenset({"read_text", "read_bytes", "mkdir"})
 _FORBIDDEN_CALL_NAMES = frozenset({
     "eval", "exec", "compile", "__import__", "breakpoint",
     "globals", "locals", "vars", "getattr", "setattr", "delattr",
@@ -85,7 +87,12 @@ _BYPASS_RE = re.compile(
 _ALLOWED_REF_SUFFIXES = (".md", ".json", ".txt")
 
 
-def scan_adapter_ast(source: str, *, allowed_roots: frozenset[str] = ALLOWED_IMPORT_ROOTS) -> list[dict[str, object]]:
+def scan_adapter_ast(
+    source: str,
+    *,
+    allowed_roots: frozenset[str] = ALLOWED_IMPORT_ROOTS,
+    extra_allowed_attrs: frozenset[str] = frozenset(),
+) -> list[dict[str, object]]:
     issues: list[dict[str, object]] = []
     try:
         tree = ast.parse(source)
@@ -116,7 +123,7 @@ def scan_adapter_ast(source: str, *, allowed_roots: frozenset[str] = ALLOWED_IMP
             attr = node.attr
             if attr.startswith("__") and attr.endswith("__") and attr not in _SAFE_DUNDER_ATTRS:
                 issues.append({"line": lineno, "rule": "forbidden_dunder_attr", "detail": f"禁止访问 dunder 逃逸属性: .{attr}"})
-            elif attr in _FORBIDDEN_ATTR_NAMES:
+            elif attr in _FORBIDDEN_ATTR_NAMES and attr not in extra_allowed_attrs:
                 issues.append({"line": lineno, "rule": "forbidden_attr", "detail": f"禁止访问危险属性/方法: .{attr}"})
         elif isinstance(node, ast.Constant) and isinstance(node.value, str):
             low = node.value.strip().lower()
@@ -196,7 +203,9 @@ def _lint_helper(source: str, rel: str, target_domains: list[str]) -> list[str]:
     """Agent 侧 helper 脚本：允许 playwright/asyncio（可连已登录 CDP/浏览器），
     但仍保留危险调用拦截、CLI 约定与 target_domains 域名白名单。"""
     issues: list[str] = []
-    for item in scan_adapter_ast(source, allowed_roots=HELPER_ALLOWED_IMPORT_ROOTS):
+    for item in scan_adapter_ast(
+        source, allowed_roots=HELPER_ALLOWED_IMPORT_ROOTS, extra_allowed_attrs=HELPER_ALLOWED_ATTRS
+    ):
         issues.append(f"{rel}:{item['line']}: [{item['rule']}] {item['detail']}")
     if "argparse" not in source:
         issues.append(f"{rel}: 缺少 argparse（--help 契约）")

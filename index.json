@@ -86,12 +86,12 @@
       "schema_version": 1,
       "slug": "yupao-playwright-scrape",
       "name": "鱼泡直聘采集",
-      "type": "skill",
+      "type": "skill+helper",
       "platform_name": "鱼泡直聘",
       "target_domains": [
         "yupao.com"
       ],
-      "version": "0.1.0",
+      "version": "0.2.0",
       "min_client_version": "0.4.0",
       "contract_version": 1,
       "tech_stack": "playwright",
@@ -99,20 +99,21 @@
       "requires_client_tools": true,
       "author": "jolie-z",
       "last_verified_at": "2026-12-28",
-      "description": "用应用内浏览器（IAB/Playwright）采集鱼泡直聘（yupao.com）岗位并回流 JobHunter：搜索页 URL 规则、登录态检查、__NEXT_DATA__ 抽取、3~8s/10~30s 节律与 WAF 应对。",
+      "description": "用应用内浏览器（IAB/Playwright）采集鱼泡直聘（yupao.com）岗位并回流 JobHunter：搜索页 URL 规则、登录态检查、__NEXT_DATA__ 抽取、3~8s/10~30s 节律与 WAF 应对；附 scripts/extract.py 确定性抽取 helper（raw JSON → jobs.json）。",
       "entry": {
-        "skill": "SKILL.md"
+        "skill": "SKILL.md",
+        "helper": "scripts/extract.py"
       },
       "files": [
         {
           "path": "SKILL.md",
-          "sha256": "d717c9de4529cf4d8ebcda94ba7e90f50d844e1322bb3f420d416dec0f884ced",
-          "bytes": 14959
+          "sha256": "fc9403b478488c6d3df538204b55498f89b9b79c9b85e5a411c381aaa087dae9",
+          "bytes": 17779
         },
         {
           "path": "pack.json",
-          "sha256": "f9018ca9a941eceb1ab387f5be0bdd667efd87649bc0a755fbaec8b7d482365e",
-          "bytes": 670
+          "sha256": "6ce36fa26a045b7c0aa962feda72a6b78ff94b4f73966a3eb33d5f27c12a28da",
+          "bytes": 814
         },
         {
           "path": "references/extraction-snippets.md",
@@ -123,9 +124,14 @@
           "path": "references/troubleshooting.md",
           "sha256": "696c9896a489af8f346627b4bc89ea74dcd4c92f9e87d1463706c0f9f6f39fc4",
           "bytes": 5702
+        },
+        {
+          "path": "scripts/extract.py",
+          "sha256": "fe7e90951c2e43d2d18fec065512bf59745b0d06a2fabbec7aa62089e4ab3dc4",
+          "bytes": 12893
         }
       ],
-      "pack_sha256": "eebbe5b3b128b880c6a9f27a67df00c615199b8231647ab3a8204e3679dc8650"
+      "pack_sha256": "9c617f490c1f997efe9aec87697a4d38dbdcabf813edb41aeb943575b67cda4f"
     }
   ]
 }

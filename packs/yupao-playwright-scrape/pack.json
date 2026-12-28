@@ -2,10 +2,10 @@
   "schema_version": 1,
   "slug": "yupao-playwright-scrape",
   "name": "鱼泡直聘采集",
-  "type": "skill",
+  "type": "skill+helper",
   "platform_name": "鱼泡直聘",
   "target_domains": ["yupao.com"],
-  "version": "0.1.0",
+  "version": "0.2.0",
   "min_client_version": "0.4.0",
   "contract_version": 1,
   "tech_stack": "playwright",
@@ -13,6 +13,7 @@
   "requires_client_tools": true,
   "author": "jolie-z",
   "last_verified_at": "2026-12-28",
-  "description": "用应用内浏览器（IAB/Playwright）采集鱼泡直聘（yupao.com）岗位并回流 JobHunter：搜索页 URL 规则、登录态检查、__NEXT_DATA__ 抽取、3~8s/10~30s 节律与 WAF 应对。",
-  "entry": { "skill": "SKILL.md" }
+  "description": "用应用内浏览器（IAB/Playwright）采集鱼泡直聘（yupao.com）岗位并回流 JobHunter：搜索页 URL 规则、登录态检查、__NEXT_DATA__ 抽取、3~8s/10~30s 节律与 WAF 应对；附 scripts/extract.py 确定性抽取 helper（raw JSON → jobs.json）。",
+  "helper_runtime": "agent",
+  "entry": { "skill": "SKILL.md", "helper": "scripts/extract.py" }
 }

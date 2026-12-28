@@ -1,6 +1,6 @@
 ---
 name: yupao-playwright-scrape
-description: 在 ZCode 中用应用内浏览器（IAB/Playwright）采集鱼泡直聘（yupao.com）岗位并回流 JobHunter 时使用。Use whenever the user or a JobHunter bundle mentions 鱼泡直聘 / 鱼泡网 / yupao / yupao.com，或要求采集鱼泡直聘岗位、在鱼泡直聘按“关键词 + 城市 + 期望薪资”找岗位并入库。涵盖搜索页 URL 规则、登录态检查、列表预筛、详情页 __NEXT_DATA__ 抽取、3~8s/10~30s 节律、WAF 应对、jobs.json / scrape_recipe.json 标准回流。
+description: 在 ZCode 中用应用内浏览器（IAB/Playwright）采集鱼泡直聘（yupao.com）岗位并回流 JobHunter 时使用。Use whenever the user or a JobHunter bundle mentions 鱼泡直聘 / 鱼泡网 / yupao / yupao.com，或要求采集鱼泡直聘岗位、在鱼泡直聘按“关键词 + 城市 + 期望薪资”找岗位并入库。涵盖搜索页 URL 规则、登录态检查、列表预筛、详情页 __NEXT_DATA__ 抽取、3~8s/10~30s 节律、WAF 应对、jobs.json / scrape_recipe.json 标准回流；附 scripts/extract.py 确定性抽取 helper（raw JSON → jobs.json）。
 ---
 
 # 鱼泡直聘（yupao.com）Agent 采集流程
@@ -89,6 +89,41 @@ python3 <repo_root>/scripts/ingest_jobs.py --check-quota --platform '鱼泡直�
 6. 注意：JSON-LD 的 `pubDate` 是页面渲染时间，**不能当发布时间**；`publish_date` 取列表的 `dateStr` 前 10 位（`YYYY-MM-DD`），没有则留空。
 
 ## Step 5 · 组装产物并回流
+
+### 5.0 固定抽取脚本 `scripts/extract.py`（skill+helper · 优先）
+
+本 skill 附带 Agent 侧确定性抽取脚本：`<skill_dir>/scripts/extract.py`（与 SKILL.md 同目录下的 `scripts/extract.py`）。Agent 只负责浏览器导航/取数，过滤与字段映射交给脚本，避免每次现写映射代码。
+
+**1) Agent 落盘原始 JSON** 到 `<bundle_dir>/yupao_raw.json`：
+
+```json
+{
+  "list": [
+    {"id": "509609207", "title": "AI Agent开发", "salary": "1.2-1.8万/月", "tags": ["3-5年", "本科"], "company": "某公司", "location": "成都·武侯区", "dateStr": "2026-12-22 13:41"}
+  ],
+  "details": [
+    {"url": "https://www.yupao.com/zhaogong/509609207/A6....html", "job_id": "509609207", "title": "AI Agent开发", "salary": "1.2-1.8万/月", "tags": [], "occ": "数据标注/AI训练师", "desc": "岗位职责……", "hrName": "顾女士", "hrPosition": "人事", "activeStr": "7日内活跃", "address": "成都武侯区……", "city": "成都", "county": "武侯区", "companyName": "勤为科技", "companyBrand": "勤为科技", "establishTime": "2003-02-14", "legalRep": "杨利强", "companyDesc": "……", "education": "本科", "experience": "3-5年", "headcount": "1-2人", "validity": "职位30天内有效", "jobAddress": "……"}
+  ]
+}
+```
+
+- `list` 来自 Step 3 首屏 `listJob` 与滚动 DOM 卡片（`id` 可从 href `/zhaogong/<id>/<hash>.html` 解析）；`details` 来自 Step 4 的 `extract` 函数结果（字段名与 `references/extraction-snippets.md` §3 一致）。
+- 只写真实页面数据，不编造 JD。
+
+**2) 调用脚本**：
+
+```bash
+python3 <skill_dir>/scripts/extract.py \
+  --input <bundle_dir>/yupao_raw.json \
+  --output <bundle_dir>/jobs.json \
+  --city 成都 --salary-min 15 --salary-max 20 \
+  --limit <max_jobs> --source-agent zcode
+```
+
+- 脚本行为：城市前缀过滤（`city`/`address`/列表 `location`）、薪资区间重叠预筛（含端点，日薪/无薪资跳过）、可选 `--require-keywords`（逗号分隔，标题/JD/标签命中任一）、排除无底薪/纯提成、6 项必填字段校验（缺字段跳过）、`custom_fields` 映射、按 `source_url` 去重、`--limit` 截断（上限 100）。
+- 输出：`jobs.json` 可直接进入下方回流命令；stdout 打印 `{input_list, input_details, kept, skipped_*}` 汇总，记入 `run_state.notes`。
+
+**3) 失败兜底**：脚本报错或 `kept=0` 但确认有命中岗位时，按下方字段映射手工组装 `jobs.json`（严禁编造 JD），并在 `run_state.notes` 记录 `helper_failed` 与原因；平台改版导致字段缺失时，Agent 重新侦察并更新原始 JSON 字段后重试，结构性变更需同步更新 `scripts/extract.py` 并递增版本。
 
 ### `jobs.json`
 

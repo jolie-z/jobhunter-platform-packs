@@ -110,7 +110,7 @@ cp packs/<slug>/scraper.py <DATA_DIR>/custom_scrapers/<slug>/scraper.py
    - 路径：`.agents/skills/<slug>/scripts/<name>.py`（随 skill 包安装）
    - CLI：由外 Agent 用 Bash 调起，必须支持 `--help` 与 `--output <输出JSON>`；其余参数（如 `--keyword`/`--city`/`--cdp-url`）由 `SKILL.md` 写明
    - 能力：允许 `playwright` / `asyncio` 连已登录浏览器（CDP）或读取 Agent 落盘的 HTML/JSON；**不是**后端沙箱，因此 `SKILL.md` 必须写清调用时机与失败兜底（脚本失败 → Agent 重新侦察/降级）
-   - 安全 lint：仍禁止 `open/eval/exec/getattr`、dunder 逃逸、读 `.env`/`job_hunter.db`、写 `--output` 之外的约定文件；字符串中的 URL 主机必须在 `target_domains` 或本机（localhost/127.0.0.1）内
+   - 安全 lint：仍禁止 `open/eval/exec/getattr`、dunder 逃逸、读 `.env`/`job_hunter.db`、写 `--output` 之外的约定文件；允许 `Path.read_text/read_bytes` 读取显式 `--input`、`Path.mkdir` 创建 `--output` 父目录；字符串中的 URL 主机必须在 `target_domains` 或本机（localhost/127.0.0.1）内
 5. **入库契约**（三种形态共用）：输出岗位必须含 6 个必需字段 `company_name`、`job_title`、`jd_text`（≥10 字）、`source_url`、`city`、`salary`，`platform` 由任务包/脚本补齐；再经 `scripts/ingest_jobs.py --dry-run` 零拒绝后正式入库（每日 100 条硬上限）。
 
 ## 安全红线（提交与审核都会检查）

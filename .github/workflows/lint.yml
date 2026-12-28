@@ -15,3 +15,5 @@ jobs:
           python-version: "3.11"
       - name: Lint packs and verify index.json
         run: python3 scripts/lint_packs.py --check-index
+      - name: Run pack helper tests
+        run: python3 -m unittest discover -s tests -v
