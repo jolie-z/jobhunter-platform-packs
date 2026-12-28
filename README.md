@@ -21,6 +21,8 @@ JobHunter 的可插拔平台包仓库：每个平台一份**采集 Skill（模�
 
 `skill+helper` 的固定脚本只负责“确定的部分”（抽取、字段映射、分页循环），登录、确认条件、选路、脚本失败兜底仍由 skill 里的 Agent 流程负责。
 
+文件边界：`script` 包只包含 `pack.json` + `scraper.py`；`skill` / `skill+helper` 不包含 `scraper.py`（helper 脚本放 `scripts/`）。所有包必须带 `pack.json`（客户端据此追踪安装版本）。
+
 ## 目录结构
 
 ```

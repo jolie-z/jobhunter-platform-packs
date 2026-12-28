@@ -304,6 +304,7 @@ def validate_pack(pack_dir: Path) -> list[str]:
     # 文件清单 / 白名单 / 大小 / 符号链接
     total_bytes = 0
     file_count = 0
+    pack_rels: list[str] = []
     for path in sorted(pack_dir.rglob("*")):
         if path.is_symlink():
             issues.append(f"{slug}: 不允许符号链接: {path.relative_to(pack_dir).as_posix()}")
@@ -311,6 +312,7 @@ def validate_pack(pack_dir: Path) -> list[str]:
         if not path.is_file():
             continue
         rel = path.relative_to(pack_dir).as_posix()
+        pack_rels.append(rel)
         file_count += 1
         size = path.stat().st_size
         total_bytes += size
@@ -329,6 +331,12 @@ def validate_pack(pack_dir: Path) -> list[str]:
         issues.append(f"{slug}: 文件数 {file_count} 超过上限 {MAX_FILES}")
     if total_bytes > MAX_TOTAL_BYTES:
         issues.append(f"{slug}: 总大小 {total_bytes} 超过上限 1MB")
+    if ptype == "script":
+        extra = sorted(r for r in pack_rels if r not in ("pack.json", "scraper.py"))
+        if extra:
+            issues.append(f"{slug}: type=script 只允许 pack.json 与 scraper.py，发现: {', '.join(extra)}")
+    elif "scraper.py" in pack_rels:
+        issues.append(f"{slug}: type={ptype} 不允许包含 scraper.py（helper 脚本请放 scripts/ 下）")
 
     # Skill 校验
     if entry.get("skill"):
