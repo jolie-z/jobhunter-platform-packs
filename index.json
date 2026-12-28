@@ -49,9 +49,9 @@
     },
     {
       "schema_version": 1,
-      "slug": "shixiseng-http-api-scrape",
-      "name": "实习僧采集",
-      "type": "skill",
+      "slug": "shixiseng_http_api_scrape",
+      "name": "实习僧采集脚本",
+      "type": "script",
       "platform_name": "实习僧",
       "target_domains": [
         "shixiseng.com"
@@ -64,23 +64,23 @@
       "requires_client_tools": false,
       "author": "jolie-z",
       "last_verified_at": "2026-12-28",
-      "description": "纯 HTTP 直抓实习僧（shixiseng.com）SSR 页面内嵌 __NUXT__ JSON：URL 规则、城市/关键词过滤、字段映射与回流，零浏览器零字体解密。",
+      "description": "纯 HTTP 直抓实习僧（shixiseng.com）SSR 页面内嵌 __NUXT__（纯 Python 解析，零 Node/浏览器/字体解密）：搜索页分页 + 详情抽取 + 城市/过期过滤，输出 JobHunter 标准 jobs.json。",
       "entry": {
-        "skill": "SKILL.md"
+        "script": "scraper.py"
       },
       "files": [
         {
-          "path": "SKILL.md",
-          "sha256": "0460e4ceaa44dc63fb19df32213b7f3a01a96c73da322e7e79752d729f9229ff",
-          "bytes": 6242
+          "path": "pack.json",
+          "sha256": "2aad64f3e095195313215e5e87f8f20baa10761858783f0375eee2a80c6730bc",
+          "bytes": 698
         },
         {
-          "path": "pack.json",
-          "sha256": "ab26dfc74401a203f4e2cdab769bddff55bbda0b87894bff31d43fdf11a74c05",
-          "bytes": 637
+          "path": "scraper.py",
+          "sha256": "14f894f077a96cdb80bfa1cf2e4d93bfe8c6de3c8e6428bc492d354f2395b603",
+          "bytes": 15504
         }
       ],
-      "pack_sha256": "d21b3b2c80cc3209cfc4424cc03771bd9b007b0f7fa5c7ab0655c9091943ec23"
+      "pack_sha256": "e7e71173de67b309989754951bc4e2ff05309e3cb7a9e4288578e536070866aa"
     },
     {
       "schema_version": 1,
