@@ -18,6 +18,8 @@ import sys
 from pathlib import Path
 
 SLUG_RE = re.compile(r"^[a-z][a-z0-9_-]{1,63}$")
+# 模式 B 适配器目录沿用 JobHunter 客户端 SAFE_SLUG_RE（仅小写字母/数字/下划线，2~37 位）
+_ADAPTER_SLUG_RE = re.compile(r"^[a-z][a-z0-9_]{1,36}$")
 SEMVER_RE = re.compile(r"^[0-9]+\.[0-9]+\.[0-9]+$")
 DATE_RE = re.compile(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
 DOMAIN_RE = re.compile(r"^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$")
@@ -248,6 +250,8 @@ def validate_pack(pack_dir: Path) -> list[str]:
         issues.append(f"{slug}: pack.json 的 slug 与目录名不一致")
     if manifest.get("type") not in PACK_TYPES:
         issues.append(f"{slug}: type 必须为 {PACK_TYPES} 之一")
+    if manifest.get("type") == "script" and not _ADAPTER_SLUG_RE.match(slug):
+        issues.append(f"{slug}: type=script 的 slug 必须满足适配器规则 ^[a-z][a-z0-9_]{{1,36}}$（不含连字符）")
     if manifest.get("tech_stack") not in TECH_STACKS:
         issues.append(f"{slug}: tech_stack 必须为 {TECH_STACKS} 之一")
     for key in ("version", "min_client_version"):

@@ -39,7 +39,7 @@ scripts/
 index.json               # 由 build_index.py 生成，客户端一键安装读取
 ```
 
-`slug` 规则：`^[a-z][a-z0-9_-]{1,63}$`，必须与目录名、`SKILL.md` frontmatter 的 `name` 一致。
+`slug` 规则：`^[a-z][a-z0-9_-]{1,63}$`，必须与目录名、`SKILL.md` frontmatter 的 `name` 一致；`type=script` 的包沿用模式 B 适配器规则 `^[a-z][a-z0-9_]{1,36}$`（不含连字符）。
 
 ## pack.json 契约
 
