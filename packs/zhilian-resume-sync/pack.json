@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "slug": "zhilian-resume-sync",
+  "name": "智联招聘在线简历回传",
+  "scenario": "resume_sync",
+  "type": "skill+helper",
+  "platform_name": "智联招聘",
+  "target_domains": [
+    "zhaopin.com"
+  ],
+  "version": "0.1.0",
+  "min_client_version": "0.4.0",
+  "contract_version": 1,
+  "tech_stack": "cdp",
+  "requires_login": true,
+  "requires_client_tools": true,
+  "author": "jolie-z",
+  "last_verified_at": "2026-12-31",
+  "description": "智联招聘在线简历全 11 模块双向 Diff 回传包（原生 CDP 读 Vuex currentResume、统一 updateResumeAction 底稿 Merge 防误清、精简官方随包码表助手、难点击 DOM 降级配方、3→1 项目变换与附件满槽保护）",
+  "helper_runtime": "agent",
+  "entry": {
+    "skill": "SKILL.md",
+    "helper": "scripts/zhilian_codes.py"
+  }
+}

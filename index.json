@@ -265,6 +265,68 @@
         }
       ],
       "pack_sha256": "7c45fdf80371300a844a3cbc1e58605c96e5cfb6e3344ce2d9cad85b5e038038"
+    },
+    {
+      "schema_version": 1,
+      "slug": "zhilian-resume-sync",
+      "name": "智联招聘在线简历回传",
+      "scenario": "resume_sync",
+      "type": "skill+helper",
+      "platform_name": "智联招聘",
+      "target_domains": [
+        "zhaopin.com"
+      ],
+      "version": "0.1.0",
+      "min_client_version": "0.4.0",
+      "contract_version": 1,
+      "tech_stack": "cdp",
+      "requires_login": true,
+      "requires_client_tools": true,
+      "author": "jolie-z",
+      "last_verified_at": "2026-12-31",
+      "description": "智联招聘在线简历全 11 模块双向 Diff 回传包（原生 CDP 读 Vuex currentResume、统一 updateResumeAction 底稿 Merge 防误清、精简官方随包码表助手、难点击 DOM 降级配方、3→1 项目变换与附件满槽保护）",
+      "entry": {
+        "skill": "SKILL.md",
+        "helper": "scripts/zhilian_codes.py"
+      },
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "4a4b933dbbff9b11c925e23e5d703466619c541526fc62b1e3e1e689c01fe796",
+          "bytes": 14590
+        },
+        {
+          "path": "pack.json",
+          "sha256": "51194a9172447faff8c201182e6aa63256c82b37dab66ac2e35a10a0c89db525",
+          "bytes": 845
+        },
+        {
+          "path": "references/zhilian_flat_dicts.json",
+          "sha256": "ffbc5d386cf7bb304ca2f6a48e26792c269dd2239a48e138d2507299951a588f",
+          "bytes": 78187
+        },
+        {
+          "path": "scripts/zhilian_codes.py",
+          "sha256": "483f17901426e44c486f3f8c8d55153f303056b07be78e51f80f846ad4dc600b",
+          "bytes": 13016
+        },
+        {
+          "path": "scripts/zhilian_payloads.py",
+          "sha256": "4956eeb5cac599c0dee37ae29902cb66715cd025fafe3c2245350f60759814a9",
+          "bytes": 1110
+        },
+        {
+          "path": "scripts/zhilian_profile_payloads.py",
+          "sha256": "76f3c60833524cb1432c563510ec272e1936c1ef179df7d8f33dd394dee09c59",
+          "bytes": 20928
+        },
+        {
+          "path": "scripts/zhilian_section_payloads.py",
+          "sha256": "3647142fd206203d422c98d7d4b83e6fe58f92985e4d0f75fcb583c174530860",
+          "bytes": 18434
+        }
+      ],
+      "pack_sha256": "1e4f3700e2c261c80526025133f499030f4c2f369a08f6bc9376521f8af3c49b"
     }
   ]
 }
