@@ -26,6 +26,7 @@
     "schema_version": { "const": 1 },
     "slug": { "type": "string", "pattern": "^[a-z][a-z0-9_-]{1,63}$" },
     "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "scenario": { "enum": ["collect", "resume_sync", "agent_skills"] },
     "type": { "enum": ["skill", "skill+helper", "script"] },
     "platform_name": { "type": "string", "minLength": 1, "maxLength": 60 },
     "target_domains": {

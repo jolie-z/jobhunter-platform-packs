@@ -24,6 +24,7 @@ SEMVER_RE = re.compile(r"^[0-9]+\.[0-9]+\.[0-9]+$")
 DATE_RE = re.compile(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
 DOMAIN_RE = re.compile(r"^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$")
 PACK_TYPES = ("skill", "skill+helper", "script")
+SCENARIOS = ("collect", "resume_sync", "agent_skills")
 TECH_STACKS = ("http_api", "drissionpage", "playwright", "browser_use", "cdp", "computer_use")
 REQUIRED_KEYS = (
     "schema_version", "slug", "name", "type", "platform_name", "target_domains",
@@ -31,7 +32,7 @@ REQUIRED_KEYS = (
     "requires_login", "requires_client_tools", "author", "last_verified_at",
     "description", "entry",
 )
-ALLOWED_KEYS = frozenset(REQUIRED_KEYS) | {"helper_runtime"}
+ALLOWED_KEYS = frozenset(REQUIRED_KEYS) | {"helper_runtime", "scenario"}
 MAX_FILE_BYTES = 256 * 1024
 MAX_TOTAL_BYTES = 1024 * 1024
 MAX_FILES = 50
@@ -259,6 +260,8 @@ def validate_pack(pack_dir: Path) -> list[str]:
         issues.append(f"{slug}: pack.json 的 slug 与目录名不一致")
     if manifest.get("type") not in PACK_TYPES:
         issues.append(f"{slug}: type 必须为 {PACK_TYPES} 之一")
+    if "scenario" in manifest and manifest.get("scenario") not in SCENARIOS:
+        issues.append(f"{slug}: scenario 必须为 {SCENARIOS} 之一")
     if manifest.get("type") == "script" and not _ADAPTER_SLUG_RE.match(slug):
         issues.append(f"{slug}: type=script 的 slug 必须满足适配器规则 ^[a-z][a-z0-9_]{{1,36}}$（不含连字符）")
     if manifest.get("tech_stack") not in TECH_STACKS:

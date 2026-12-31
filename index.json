@@ -4,6 +4,42 @@
   "packs": [
     {
       "schema_version": 1,
+      "slug": "boss-resume-sync",
+      "name": "BOSS直聘在线简历回传",
+      "scenario": "resume_sync",
+      "type": "skill",
+      "platform_name": "BOSS直聘",
+      "target_domains": [
+        "zhipin.com"
+      ],
+      "version": "0.1.0",
+      "min_client_version": "0.4.0",
+      "contract_version": 1,
+      "tech_stack": "cdp",
+      "requires_login": true,
+      "requires_client_tools": true,
+      "author": "jolie-z",
+      "last_verified_at": "2026-12-31",
+      "description": "BOSS直聘在线简历全模块双向 Diff 回传手册（原生 CDP 读 preview/data.json、全深层控件实测配方、附件 PDF 上传、只填不投红线）",
+      "entry": {
+        "skill": "SKILL.md"
+      },
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "02212d6cf32e83da575a361c49f5d518fc0a9c281d9f99c4a691ec2b25865c4a",
+          "bytes": 14710
+        },
+        {
+          "path": "pack.json",
+          "sha256": "6ba6d08a0bd8e1d37523c48bf72530713c3cd4ff47874ebe0fc6f8fbc1659c9c",
+          "bytes": 671
+        }
+      ],
+      "pack_sha256": "19d58c11ce4874189677692f69e366c1f2aaeb4936db6053b883c59773a6d9d2"
+    },
+    {
+      "schema_version": 1,
       "slug": "maimai-job-search-scrape",
       "name": "脉脉岗位采集",
       "type": "skill",
