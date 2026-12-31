@@ -40,6 +40,78 @@
     },
     {
       "schema_version": 1,
+      "slug": "job51-resume-sync",
+      "name": "前程无忧 51job 在线简历回传",
+      "scenario": "resume_sync",
+      "type": "skill+helper",
+      "platform_name": "前程无忧 51job",
+      "target_domains": [
+        "51job.com"
+      ],
+      "version": "0.1.0",
+      "min_client_version": "0.4.0",
+      "contract_version": 1,
+      "tech_stack": "cdp",
+      "requires_login": true,
+      "requires_client_tools": true,
+      "author": "jolie-z",
+      "last_verified_at": "2026-12-31",
+      "description": "前程无忧 51job 在线简历全 9 模块双向 Diff 回传包（原生 CDP 前台防休眠读 PCResume resumeInfo、全模块 resumeApi 底稿 Merge 防误清、官方精简随包码表助手、3→1 项目变换与附件满槽保护）",
+      "entry": {
+        "skill": "SKILL.md",
+        "helper": "scripts/job51_codes.py"
+      },
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "e01615017a728bcfd775c4883884ee2d216c73333187320a2d95e46740af4fd0",
+          "bytes": 11864
+        },
+        {
+          "path": "pack.json",
+          "sha256": "7fd06b0749ba6441033785ecb5689160635558aca8d4353cbdbe3387bbd0c80c",
+          "bytes": 839
+        },
+        {
+          "path": "references/job51_flat_dicts.json",
+          "sha256": "0b188ecfc533b8eb360a35dbd9832d899f29488a889444915543390a24987ed7",
+          "bytes": 58040
+        },
+        {
+          "path": "scripts/job51_codes.py",
+          "sha256": "df7138f6b4f97ec1fdabc039896c7f93e7148ef9d8bd4ed32fde7e42e021c81c",
+          "bytes": 10006
+        },
+        {
+          "path": "scripts/job51_common.py",
+          "sha256": "5a6553878858e3f65d45522f359ce7bfc5bd424538ae0705a7afe5b6ed3a7878",
+          "bytes": 5545
+        },
+        {
+          "path": "scripts/job51_extra_payloads.py",
+          "sha256": "74ed27727b2dfc44417129ae691cc26fb5a53e6486108cc3b19f64d21d44db9d",
+          "bytes": 9785
+        },
+        {
+          "path": "scripts/job51_payloads.py",
+          "sha256": "5c80118de8902c8fbed04a1f487bcdae456dc7224b919c15d128c4e5e2ba9bc6",
+          "bytes": 1031
+        },
+        {
+          "path": "scripts/job51_profile_payloads.py",
+          "sha256": "c945717dc4282f3f131eb4ee351a67a98dc6f3828f6e0000bf06076e938b5eb4",
+          "bytes": 12430
+        },
+        {
+          "path": "scripts/job51_section_payloads.py",
+          "sha256": "0d167ed5c34ce2aa582ca7c4ce934206e248fe251b4fe60153dcdfca098f0340",
+          "bytes": 12848
+        }
+      ],
+      "pack_sha256": "9ce7cb0427107618793cb873b0cd90649426c275801b2931075a7c0d661546c1"
+    },
+    {
+      "schema_version": 1,
       "slug": "liepin-resume-sync",
       "name": "猎聘在线简历回传",
       "scenario": "resume_sync",
