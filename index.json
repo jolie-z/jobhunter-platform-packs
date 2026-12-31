@@ -40,6 +40,68 @@
     },
     {
       "schema_version": 1,
+      "slug": "liepin-resume-sync",
+      "name": "猎聘在线简历回传",
+      "scenario": "resume_sync",
+      "type": "skill+helper",
+      "platform_name": "猎聘",
+      "target_domains": [
+        "liepin.com"
+      ],
+      "version": "0.1.0",
+      "min_client_version": "0.4.0",
+      "contract_version": 1,
+      "tech_stack": "cdp",
+      "requires_login": true,
+      "requires_client_tools": true,
+      "author": "jolie-z",
+      "last_verified_at": "2026-12-31",
+      "description": "猎聘在线简历全 10 模块双向 Diff 回传包（原生 CDP 读 web-resume-detail、全字段 API 底稿 Merge 防误清、随包码表助手、隐私开关解锁与附件上传红线）",
+      "entry": {
+        "skill": "SKILL.md",
+        "helper": "scripts/liepin_codes.py"
+      },
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "734738a7e2017de319eb3df7f0ff9abfed38d5fb91d6588b8e95671395786d85",
+          "bytes": 14798
+        },
+        {
+          "path": "pack.json",
+          "sha256": "2e01f99e6a13ed54d57c9bd70431aa8599fc19aa0fba030a3071390b53bdf852",
+          "bytes": 770
+        },
+        {
+          "path": "references/liepin_flat_dicts.json",
+          "sha256": "fa7633b813fe964d4d0b2429e31e7b45226f7b4241262dbc1ed76955ed25b380",
+          "bytes": 74905
+        },
+        {
+          "path": "scripts/liepin_codes.py",
+          "sha256": "66bb2fba7ba66898c53b60a58a817f644b4f7d59d1c03f211db29d758299fd51",
+          "bytes": 9436
+        },
+        {
+          "path": "scripts/liepin_payloads.py",
+          "sha256": "67e9528af351648d1a0f9c1bb3eb387bb9b6478ec9b3460b49af4e144c313830",
+          "bytes": 987
+        },
+        {
+          "path": "scripts/liepin_profile_payloads.py",
+          "sha256": "2f3f306e646b69410925968c54ccfe5bbc99e27b88a9e0f7784946f25d4a56db",
+          "bytes": 16473
+        },
+        {
+          "path": "scripts/liepin_section_payloads.py",
+          "sha256": "4f629eea3aa4aa05e6443375671d2328ac1ead8ff3d9f3e660d3d9a42e53cf69",
+          "bytes": 14415
+        }
+      ],
+      "pack_sha256": "1c95b5e73a9f99f5c4c5fcfcb566037fc656b373809001c24d80df226f814dae"
+    },
+    {
+      "schema_version": 1,
       "slug": "maimai-job-search-scrape",
       "name": "脉脉岗位采集",
       "type": "skill",

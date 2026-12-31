@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "slug": "liepin-resume-sync",
+  "name": "猎聘在线简历回传",
+  "scenario": "resume_sync",
+  "type": "skill+helper",
+  "platform_name": "猎聘",
+  "target_domains": [
+    "liepin.com"
+  ],
+  "version": "0.1.0",
+  "min_client_version": "0.4.0",
+  "contract_version": 1,
+  "tech_stack": "cdp",
+  "requires_login": true,
+  "requires_client_tools": true,
+  "author": "jolie-z",
+  "last_verified_at": "2026-12-31",
+  "description": "猎聘在线简历全 10 模块双向 Diff 回传包（原生 CDP 读 web-resume-detail、全字段 API 底稿 Merge 防误清、随包码表助手、隐私开关解锁与附件上传红线）",
+  "helper_runtime": "agent",
+  "entry": {
+    "skill": "SKILL.md",
+    "helper": "scripts/liepin_codes.py"
+  }
+}
