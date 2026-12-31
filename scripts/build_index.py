@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from lint_packs import lint_packs_dir  # noqa: E402
 
 INDEX_FIELDS = (
-    "schema_version", "slug", "name", "type", "platform_name", "target_domains",
+    "schema_version", "slug", "name", "scenario", "type", "platform_name", "target_domains",
     "version", "min_client_version", "contract_version", "tech_stack",
     "requires_login", "requires_client_tools", "author", "last_verified_at",
     "description", "entry",
