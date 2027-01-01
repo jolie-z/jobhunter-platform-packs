@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "slug": "nowcoder-resume-sync",
+  "name": "牛客在线简历回传",
+  "scenario": "resume_sync",
+  "type": "skill+helper",
+  "platform_name": "牛客",
+  "target_domains": [
+    "zhiyeapp.com",
+    "nowcoder.com"
+  ],
+  "version": "0.1.0",
+  "min_client_version": "0.4.0",
+  "contract_version": 1,
+  "tech_stack": "cdp",
+  "requires_login": true,
+  "requires_client_tools": true,
+  "author": "jolie-z",
+  "last_verified_at": "2027-01-01",
+  "description": "双向同步牛客 15 大简历模块，底稿合并防误清（原生 CDP 读知页 info/query、统一 saveOrUpdate 15 模块底稿安全构造、精简省市码表与 3→1 项目拼合）",
+  "helper_runtime": "agent",
+  "entry": {
+    "skill": "SKILL.md",
+    "helper": "scripts/nowcoder_codes.py"
+  }
+}
