@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "slug": "job51-resume-sync",
+  "name": "前程无忧 51job 在线简历回传",
+  "scenario": "resume_sync",
+  "type": "skill+helper",
+  "platform_name": "前程无忧 51job",
+  "target_domains": [
+    "51job.com"
+  ],
+  "version": "0.1.0",
+  "min_client_version": "0.4.0",
+  "contract_version": 1,
+  "tech_stack": "cdp",
+  "requires_login": true,
+  "requires_client_tools": true,
+  "author": "jolie-z",
+  "last_verified_at": "2026-12-31",
+  "description": "前程无忧 51job 在线简历全 9 模块双向 Diff 回传包（原生 CDP 前台防休眠读 PCResume resumeInfo、全模块 resumeApi 底稿 Merge 防误清、官方精简随包码表助手、3→1 项目变换与附件满槽保护）",
+  "helper_runtime": "agent",
+  "entry": {
+    "skill": "SKILL.md",
+    "helper": "scripts/job51_codes.py"
+  }
+}
